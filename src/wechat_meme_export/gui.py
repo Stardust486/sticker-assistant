@@ -664,9 +664,13 @@ class MainApp(tk.Tk):
         if not accounts:
             self.qqnt_account_combo.config(state="disabled", values=["未找到可导出的 QQNT 收藏表情"])
             self.qqnt_account_combo.set("未找到可导出的 QQNT 收藏表情")
-            self.qqnt_status_lbl.config(text="请选择包含数字账号目录的 QQNT 数据文件夹。")
+            self.qqnt_status_lbl.config(text="未找到账号收藏目录；请确认 QQ 已登录并打开过收藏表情，或选择实际数据目录。")
             if show_empty_message:
-                messagebox.showinfo("未找到 QQNT 收藏表情", "未找到包含 personal_emoji/Ori 表情文件的账号目录。")
+                messagebox.showinfo(
+                    "未找到 QQNT 收藏表情",
+                    "未找到账号收藏目录。请确认 QQNT 已登录并打开过收藏表情页以加载本地缓存；"
+                    "如果 QQ 使用了自定义数据位置，请选择包含数字账号目录的 QQNT 用户数据目录。",
+                )
             return
 
         values = [f"账号目录 {account.account_id}（{account.image_count} 个图片文件；身份未确认）" for account in accounts]

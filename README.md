@@ -29,6 +29,8 @@ wechat-meme-export-gui
 
 选择导出目录后，助手会复制可识别的 PNG、JPEG、GIF、WebP、BMP 和 TIFF 文件，不会修改 QQ 原目录。文件格式按内容识别，因此即使 GIF 源文件扩展名错误或缺失，导出副本仍使用 `.gif` 且保留原始字节。未知格式会跳过并计入结果。旧版 QQ、手机 QQ 和市场表情包暂不支持。
 
+如果扫描不到账号，请确认 QQNT 已登录并打开过收藏表情页，使收藏缓存写入本地；如果使用自定义数据位置，请手动选择配置文件中 `UserDataSavePath` 指向的目录。`nt_qq/global` 是全局目录，不代表账号收藏目录。
+
 ## 上游与许可
 
 核心实现来自 [Ant39140/wechat_meme_export](https://github.com/Ant39140/wechat_meme_export)，MIT 许可，版权声明见 [LICENSE](LICENSE)。新版密钥扫描改编自 [wechatauto-replica](https://github.com/fanyuantaier/wechatauto-replica)，Apache-2.0 许可，见 [第三方许可](licenses/wechatauto-replica-Apache-2.0.txt)。原始仓库和参考包保存在被忽略的 `reference/` 目录供对照。
