@@ -87,8 +87,16 @@ def discover_qqnt_accounts(data_root: Path) -> list[QQNTAccount]:
     for account_dir in children:
         if not account_dir.is_dir() or not account_dir.name.isascii() or not account_dir.name.isdecimal():
             continue
-        originals_dir = account_dir / "nt_qq" / "nt_data" / "Emoji" / "personal_emoji" / "Ori"
-        if not originals_dir.is_dir():
+        emoji_root = account_dir / "nt_qq" / "nt_data" / "Emoji"
+        originals_dir = next(
+            (
+                candidate
+                for folder_name in ("personal_emoji", "personal-emoji")
+                if (candidate := emoji_root / folder_name / "Ori").is_dir()
+            ),
+            None,
+        )
+        if originals_dir is None:
             continue
 
         count = 0

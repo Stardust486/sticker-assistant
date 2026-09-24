@@ -12,7 +12,7 @@
 
 ## 全局约束
 
-- 仅支持 Windows PC QQNT 的 `personal_emoji/Ori` 收藏目录。
+- 仅支持 Windows PC QQNT 的 `personal_emoji/Ori` 或 `personal-emoji/Ori` 收藏目录。
 - 账号必须由用户明确选择，不推断昵称或当前登录身份。
 - 仅复制源文件；不修改或删除 QQ 数据。
 - GIF 和其他已识别图片均按原字节复制，按内容决定输出扩展名。
@@ -32,7 +32,7 @@
 
 1. 创建简单的账号候选数据结构，包含账号目录标识、收藏原图目录和图片数量。
 2. 从 QQ 公共文档目录读取 `UserDataInfo.ini`，解析 `UserDataSavePath`；若解析失败，由 GUI 让用户手选数据根目录。
-3. 只检查数字命名账号目录下的 `nt_qq/nt_data/Emoji/personal_emoji/Ori`，跳过缺失或不可读目录。
+3. 只检查数字命名账号目录下的 `nt_qq/nt_data/Emoji/personal_emoji/Ori` 或 `personal-emoji/Ori`，跳过缺失或不可读目录。
 4. 识别 PNG、JPEG、GIF、WebP、BMP、TIFF 魔数；复制时保留字节，使用识别出的扩展名。未知文件不复制。
 5. 为目标文件名冲突添加稳定短哈希后缀；逐文件容错并返回成功、跳过和失败统计。
 

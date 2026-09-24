@@ -7,14 +7,14 @@
 ## 用户流程
 
 1. 用户在主窗口选择 QQNT 用户数据目录，或接受助手从 `UserDataInfo.ini` 推导出的默认目录。
-2. 助手扫描数字账号目录下 `nt_qq/nt_data/Emoji/personal_emoji/Ori`，把每个有效账号作为候选列出。
+2. 助手扫描数字账号目录下 `nt_qq/nt_data/Emoji/personal_emoji/Ori` 或 `personal-emoji/Ori`，把每个有效账号作为候选列出。
 3. 用户明确选择账号；界面显示账号目录标识和可导出表情数量，不将目录名描述成昵称或已确认的当前登录账号。
 4. 用户选择输出目录并导出。助手复制文件，不改动 QQ 原目录。
 5. 复制时依据文件头识别 PNG、JPEG、GIF、WebP 等格式；缺少或错误扩展名时在输出副本上修正扩展名。GIF 字节不做转码。
 
 ## 范围
 
-- 支持 Windows PC QQNT 的收藏表情（`personal_emoji/Ori`）。
+- 支持 Windows PC QQNT 的收藏表情（`personal_emoji/Ori` 和 `personal-emoji/Ori` 两种目录拼写）。
 - 支持多个数字账号目录，用户手动选择目标账号。
 - 优先读取 `C:\Users\Public\Documents\Tencent\QQ\UserDataInfo.ini` 指向的数据目录；也提供手动选择数据目录的入口。
 - 复制表情到用户选择的输出目录，并报告复制数量及失败项。
