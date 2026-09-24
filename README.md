@@ -25,7 +25,7 @@ wechat-meme-export-gui
 
 ## QQNT 使用范围
 
-支持 Windows PC QQNT 的收藏表情。助手优先从 `C:\Users\Public\Documents\Tencent\QQ\UserDataInfo.ini` 读取用户数据目录；也可在窗口中手动选择数据文件夹。扫描范围为数字账号目录下的 `nt_qq/nt_data/Emoji/personal_emoji/Ori` 或 `personal-emoji/Ori`，列表显示账号目录标识和可识别图片数量。QQ 不提供可由本工具可靠读取的昵称或当前登录账号确认，因此请根据目录与表情数量自行选择。
+支持 Windows PC QQNT 的收藏表情。助手优先从 `C:\Users\Public\Documents\Tencent\QQ\UserDataInfo.ini` 读取用户数据目录；如果其中没有账号收藏目录，还会检查当前用户文档目录和本地固定盘根目录下的 `Tencent Files`。也可在窗口中手动选择数据文件夹。扫描范围为数字账号目录下的 `nt_qq/nt_data/Emoji/personal_emoji/Ori` 或 `personal-emoji/Ori`，列表显示账号目录标识和可识别图片数量。QQ 不提供可由本工具可靠读取的昵称或当前登录账号确认，因此请根据目录与表情数量自行选择。
 
 选择导出目录后，助手会复制可识别的 PNG、JPEG、GIF、WebP、BMP 和 TIFF 文件，不会修改 QQ 原目录。文件格式按内容识别，因此即使 GIF 源文件扩展名错误或缺失，导出副本仍使用 `.gif` 且保留原始字节。未知格式会跳过并计入结果。旧版 QQ、手机 QQ 和市场表情包暂不支持。
 

@@ -16,7 +16,7 @@
 
 - 支持 Windows PC QQNT 的收藏表情（`personal_emoji/Ori` 和 `personal-emoji/Ori` 两种目录拼写）。
 - 支持多个数字账号目录，用户手动选择目标账号。
-- 优先读取 `C:\Users\Public\Documents\Tencent\QQ\UserDataInfo.ini` 指向的数据目录；也提供手动选择数据目录的入口。
+- 优先读取 `C:\Users\Public\Documents\Tencent\QQ\UserDataInfo.ini` 指向的数据目录；没有账号收藏目录时，再检查当前用户文档目录及本地固定盘根目录下的 `Tencent Files`；也提供手动选择数据目录的入口。
 - 复制表情到用户选择的输出目录，并报告复制数量及失败项。
 - 微信现有解密和导出流程保持独立。
 
@@ -39,7 +39,7 @@
 
 ## 验收标准
 
-- QQNT 默认路径配置存在且有效时能发现账号；配置不可用时允许用户选择数据目录。
+- QQNT 默认路径配置存在且有效时优先扫描；配置指向的目录无账号时检查常见 `Tencent Files` 根目录；也允许用户手动选择数据目录。
 - 多账号显示为独立候选，用户可明确指定一个账号导出。
 - 导出不修改或删除源目录内容。
 - GIF 文件在输出中仍为 GIF，且原始字节一致，即使 QQ 源扩展名错误或缺失。

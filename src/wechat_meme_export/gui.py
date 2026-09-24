@@ -37,9 +37,9 @@ from .stickers import load_stickers
 from .qqnt import (
     QQNTAccount,
     QQNTExportResult,
+    default_qqnt_data_roots,
     discover_qqnt_accounts,
     export_qqnt_favorites,
-    read_userdata_save_path,
 )
 
 # 检测 Pillow 是否安装
@@ -495,7 +495,8 @@ class MainApp(tk.Tk):
         self.current_account_index = None
         self.qqnt_accounts: list[QQNTAccount] = []
         self.selected_qqnt_account: QQNTAccount | None = None
-        self.qqnt_data_root = read_userdata_save_path()
+        self.qqnt_data_roots = default_qqnt_data_roots()
+        self.qqnt_data_root = self.qqnt_data_roots[0] if self.qqnt_data_roots else None
 
         self.build_ui()
         self.refresh_db_list()
@@ -621,8 +622,11 @@ class MainApp(tk.Tk):
         self.qqnt_progress.pack(fill="x", pady=(3, 0))
 
     def scan_qqnt_default_root(self):
-        if self.qqnt_data_root:
-            self.start_qqnt_scan(self.qqnt_data_root, show_empty_message=False)
+        roots = default_qqnt_data_roots()
+        self.qqnt_data_roots = roots
+        if roots:
+            self.qqnt_data_root = roots[0]
+            self.start_qqnt_scan(roots, show_empty_message=False)
 
     def browse_qqnt_data_root(self):
         initial = self.qqnt_root_entry.get().strip() or str(Path.home() / "Documents")
@@ -631,10 +635,9 @@ class MainApp(tk.Tk):
             return
         self.qqnt_root_entry.delete(0, tk.END)
         self.qqnt_root_entry.insert(0, folder)
-        self.start_qqnt_scan(Path(folder), show_empty_message=True)
+        self.start_qqnt_scan([Path(folder)], show_empty_message=True)
 
-    def start_qqnt_scan(self, root: Path, show_empty_message: bool):
-        self.qqnt_data_root = root
+    def start_qqnt_scan(self, roots: list[Path], show_empty_message: bool):
         self.qqnt_browse_btn.config(state="disabled")
         self.qqnt_account_combo.config(state="disabled", values=["正在扫描 QQNT 账号..."])
         self.qqnt_account_combo.set("正在扫描 QQNT 账号...")
@@ -645,18 +648,32 @@ class MainApp(tk.Tk):
         self.qqnt_progress.start(10)
         threading.Thread(
             target=self.qqnt_scan_thread,
-            args=(root, show_empty_message),
+            args=(roots, show_empty_message),
             daemon=True,
         ).start()
 
-    def qqnt_scan_thread(self, root: Path, show_empty_message: bool):
+    def qqnt_scan_thread(self, roots: list[Path], show_empty_message: bool):
         try:
-            accounts = discover_qqnt_accounts(root)
-            self.after(0, lambda: self.on_qqnt_scan_finished(accounts, show_empty_message))
+            accounts = []
+            scan_errors = []
+            for root in roots:
+                try:
+                    accounts.extend(discover_qqnt_accounts(root))
+                except OSError as exc:
+                    scan_errors.append(exc)
+            if not accounts and roots and len(scan_errors) == len(roots):
+                raise scan_errors[0]
+            detected_roots = sorted({account.account_dir.parent for account in accounts}, key=str)
+            self.after(0, lambda: self.on_qqnt_scan_finished(accounts, show_empty_message, detected_roots))
         except Exception as exc:
             self.after(0, lambda message=str(exc): self.on_qqnt_scan_error(message))
 
-    def on_qqnt_scan_finished(self, accounts: list[QQNTAccount], show_empty_message: bool):
+    def on_qqnt_scan_finished(
+        self,
+        accounts: list[QQNTAccount],
+        show_empty_message: bool,
+        detected_roots: list[Path],
+    ):
         self.qqnt_progress.stop()
         self.qqnt_progress.config(mode="determinate", value=0)
         self.qqnt_browse_btn.config(state="normal")
@@ -673,12 +690,18 @@ class MainApp(tk.Tk):
                 )
             return
 
+        if len(detected_roots) == 1:
+            self.qqnt_data_root = detected_roots[0]
+            self.qqnt_root_entry.delete(0, tk.END)
+            self.qqnt_root_entry.insert(0, str(self.qqnt_data_root))
+
         values = [f"账号目录 {account.account_id}（{account.image_count} 个图片文件；身份未确认）" for account in accounts]
         self.qqnt_account_combo.config(state="readonly", values=values)
         self.qqnt_account_combo.current(0)
         self.selected_qqnt_account = accounts[0]
         self.qqnt_export_btn.config(state="normal")
-        self.qqnt_status_lbl.config(text=f"发现 {len(accounts)} 个账号目录。请按目录和表情数量选择要导出的账号。")
+        root_note = f"数据目录：{detected_roots[0]}。" if len(detected_roots) == 1 else ""
+        self.qqnt_status_lbl.config(text=f"{root_note}发现 {len(accounts)} 个账号目录。请按目录和表情数量选择要导出的账号。")
 
     def on_qqnt_scan_error(self, message: str):
         self.qqnt_progress.stop()

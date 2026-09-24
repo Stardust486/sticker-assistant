@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import configparser
+import ctypes
 import hashlib
 import os
 import shutil
@@ -78,6 +79,45 @@ def read_userdata_save_path(config_path: Path | None = None) -> Path | None:
                 root = Path(os.path.expandvars(value.strip().strip('"')))
                 return root if root.is_dir() else None
     return None
+
+
+def default_qqnt_data_roots() -> list[Path]:
+    """Return configured and conventional local QQ data roots, most likely first."""
+    candidates: list[Path] = []
+    configured = read_userdata_save_path()
+    if configured:
+        candidates.append(configured)
+
+    user_profile = os.environ.get("USERPROFILE")
+    if user_profile:
+        candidates.append(Path(user_profile) / "Documents" / "Tencent Files")
+
+    if os.name == "nt":
+        try:
+            drive_mask = ctypes.windll.kernel32.GetLogicalDrives()
+            get_drive_type = ctypes.windll.kernel32.GetDriveTypeW
+            for index in range(26):
+                if not drive_mask & (1 << index):
+                    continue
+                drive_root = f"{chr(ord('A') + index)}:\\"
+                if get_drive_type(drive_root) == 3:  # DRIVE_FIXED
+                    candidates.append(Path(drive_root) / "Tencent Files")
+        except (AttributeError, OSError):
+            pass
+
+    roots: list[Path] = []
+    seen: set[str] = set()
+    for candidate in candidates:
+        try:
+            if not candidate.is_dir():
+                continue
+            key = os.path.normcase(str(candidate.resolve()))
+        except OSError:
+            continue
+        if key not in seen:
+            seen.add(key)
+            roots.append(candidate)
+    return roots
 
 
 def discover_qqnt_accounts(data_root: Path) -> list[QQNTAccount]:
