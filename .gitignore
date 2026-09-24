@@ -1,0 +1,15 @@
+# Runtime data and local credentials
+.venv/
+__pycache__/
+*.py[cod]
+exports/
+*.db
+*.db-*
+*.key
+secrets/
+*.log
+
+# Keep the pristine upstream checkout as a reference only
+reference/
+added_stickers_index.csv
+emoticon.decrypted.db
