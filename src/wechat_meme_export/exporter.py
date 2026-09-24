@@ -83,6 +83,7 @@ def export_custom_stickers(
     output_root: Path,
     delay: float = 0.02,
     progress_callback: ExportProgressCallback | None = None,
+    overwrite: bool = True,
 ) -> list[dict[str, str]]:
     images_dir = output_root / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
@@ -96,7 +97,15 @@ def export_custom_stickers(
     """
 
     rows: list[dict[str, str]] = []
-    seen_hashes: set[str] = set()
+    existing_by_hash: dict[str, Path] = {}
+    if not overwrite:
+        for path in images_dir.iterdir():
+            if path.is_file():
+                try:
+                    existing_by_hash[hashlib.sha256(path.read_bytes()).hexdigest()] = path
+                except OSError:
+                    continue
+    seen_hashes = set(existing_by_hash)
     try:
         count_row = con.execute("select count(*) from kNonStoreEmoticonTable").fetchone()
         total = int(count_row[0]) if count_row else 0
@@ -134,14 +143,18 @@ def export_custom_stickers(
                     digest = hashlib.sha256(data).hexdigest()
                     if digest in seen_hashes:
                         record["status"] = "duplicate"
+                        record["output"] = str(existing_by_hash[digest])
                         record["source_url"] = url
                         break
-                    seen_hashes.add(digest)
 
                     target = images_dir / f"{md5}.{fmt}"
+                    if not overwrite and target.exists():
+                        target = images_dir / f"{md5}_{digest[:8]}.{fmt}"
                     if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                         target = images_dir / f"{md5}_{digest[:8]}.{fmt}"
                     target.write_bytes(data)
+                    seen_hashes.add(digest)
+                    existing_by_hash[digest] = target
 
                     record.update({"status": "exported", "mode": mode, "output": str(target), "source_url": url})
                     break

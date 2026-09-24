@@ -1,7 +1,11 @@
 # Runtime data and local credentials
 .venv/
+build/
+dist/
+installer-output/
 __pycache__/
 *.py[cod]
+*.egg-info/
 exports/
 *.db
 *.db-*

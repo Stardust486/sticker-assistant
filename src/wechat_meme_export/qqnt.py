@@ -22,6 +22,7 @@ class QQNTAccount:
 class QQNTExportResult:
     exported: int
     skipped: int
+    duplicates: int
     failed: tuple[str, ...]
 
 
@@ -183,6 +184,14 @@ def export_qqnt_favorites(
     exported = 0
     skipped = 0
     failed: list[str] = []
+    existing_hashes: set[str] = set()
+    for path in output_dir.iterdir():
+        if path.is_file():
+            try:
+                existing_hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
+            except OSError:
+                pass
+    duplicates = 0
     total = len(sources)
 
     for index, source in enumerate(sources, start=1):
@@ -201,6 +210,9 @@ def export_qqnt_favorites(
                 for chunk in iter(lambda: image.read(1024 * 1024), b""):
                     digest_builder.update(chunk)
             digest = digest_builder.hexdigest()
+            if digest in existing_hashes:
+                duplicates += 1
+                continue
             target = _unique_target(output_dir, source.name, extension, digest)
 
             # Exclusive creation avoids overwriting an existing user file.
@@ -217,7 +229,8 @@ def export_qqnt_favorites(
                         pass
                 raise
             exported += 1
+            existing_hashes.add(digest)
         except OSError as exc:
             failed.append(f"{source.name}: {exc}")
 
-    return QQNTExportResult(exported, skipped, tuple(failed))
+    return QQNTExportResult(exported, skipped, duplicates, tuple(failed))
