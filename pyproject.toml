@@ -48,4 +48,4 @@ wechat-meme-export-gui = "wechat_meme_export.gui:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-wechat_meme_export = ["assets/*.png"]
+wechat_meme_export = ["assets/*.png", "assets/*.ico"]

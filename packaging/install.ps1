@@ -19,6 +19,7 @@ try {
     $shortcut = $shell.CreateShortcut($shortcutPath)
     $shortcut.TargetPath = $appPath
     $shortcut.WorkingDirectory = $installDir
+    $shortcut.IconLocation = "$appPath,0"
     $shortcut.Save()
 
     New-Item -Path $registryPath -Force | Out-Null
@@ -45,6 +46,7 @@ try {
         $desktopShortcut = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath("Desktop")) "$appName.lnk"))
         $desktopShortcut.TargetPath = $appPath
         $desktopShortcut.WorkingDirectory = $installDir
+        $desktopShortcut.IconLocation = "$appPath,0"
         $desktopShortcut.Save()
     }
     Start-Process -FilePath $appPath

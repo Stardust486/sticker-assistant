@@ -12,6 +12,7 @@ Windows 本地 QQNT / 微信表情导出助手。微信 4.x 支持自定义表�
 - 历史记录支持打开文件夹、筛选微信表情、重新导出/增量补充、移除记录或连本地图片一起删除。
 - 历史记录可将 QQ 或微信导出图准备成微信 GIF 副本，按内容去重；原图保留。微信聊天中的普通图片消息不会被转换成表情消息，需从微信自定义表情管理导入生成的 GIF。
 - 初音未来主题支持深浅两种配色，打包资源位于 `src/wechat_meme_export/assets/`。
+- Windows 应用和安装包图标来自 `src/wechat_meme_export/assets/app_icon.ico`；图形是简洁的笑脸贴纸与导出箭头。
 
 ## 构建开箱即用安装包
 
@@ -19,7 +20,7 @@ Windows 本地 QQNT / 微信表情导出助手。微信 4.x 支持自定义表�
 
 1. 安装 Python 3.10 或更新版本。
 2. 双击 `启动助手.bat`，等待它创建 `.venv` 并安装运行依赖。网络受限时先配置 pip 镜像。
-3. 双击 `build_exe.bat`。它会安装缺失的 PyInstaller，然后生成独立 GUI EXE，再用 Windows 自带 IExpress 封装安装程序。
+3. 双击 `build_exe.bat`。它会安装缺失的 PyInstaller，然后生成带软件图标的独立 GUI EXE，再用 Windows 自带 IExpress 封装带图标的安装程序。
 4. 交付 `dist/QQ微信表情包导出助手-安装版.exe`。单独运行 `dist/QQ微信表情包导出助手.exe` 是免安装版本。
 
 安装版按当前用户安装到 `%LOCALAPPDATA%\Programs\QQ微信表情包导出助手`，创建开始菜单入口、卸载注册项，并询问是否创建桌面快捷方式。安装时可选择立即启动。卸载会保留 `exports` 下已导出的表情和历史记录。

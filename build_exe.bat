@@ -20,7 +20,7 @@ if errorlevel 1 (
   if errorlevel 1 goto failed
 )
 
-.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm --onefile --windowed --name "QQ微信表情包导出助手" --specpath "%CD%\build\spec" --paths "%CD%\src" --add-data "%CD%\src\wechat_meme_export\assets;wechat_meme_export\assets" --distpath "%CD%\dist" --workpath "%CD%\build\pyinstaller" "packaging\gui_launcher.py"
+.venv\Scripts\python.exe -m PyInstaller --clean --noconfirm --onefile --windowed --name "QQ微信表情包导出助手" --icon "%CD%\src\wechat_meme_export\assets\app_icon.ico" --specpath "%CD%\build\spec" --paths "%CD%\src" --add-data "%CD%\src\wechat_meme_export\assets;wechat_meme_export\assets" --distpath "%CD%\dist" --workpath "%CD%\build\pyinstaller" "packaging\gui_launcher.py"
 if errorlevel 1 goto failed
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\packaging\build_installer.ps1"

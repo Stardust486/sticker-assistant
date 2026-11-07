@@ -6,6 +6,7 @@ $buildDir = [IO.Path]::GetFullPath((Join-Path $root "build"))
 $stageDir = [IO.Path]::GetFullPath((Join-Path $buildDir "installer_payload"))
 $outputDir = Join-Path $root "dist"
 $outputExe = Join-Path $outputDir "QQ微信表情包导出助手-安装版.exe"
+$iconPath = Join-Path $root "src\wechat_meme_export\assets\app_icon.ico"
 $sedPath = Join-Path $buildDir "installer.sed"
 $iexpress = Join-Path $env:WINDIR "System32\iexpress.exe"
 
@@ -41,6 +42,8 @@ DisplayLicense=
 FinishMessage=
 TargetName=$outputExe
 FriendlyName=QQ微信表情包导出助手
+ExtractTitle=QQ微信表情包导出助手
+ExtractIcon=$iconPath
 AppLaunched=powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File install.ps1
 PostInstallCmd=<None>
 AdminQuietInstCmd=

@@ -40,6 +40,8 @@ from .qqnt import (
 )
 from .theme import THEMES, configure_ttk
 
+APP_ICON = Path(__file__).parent / "assets" / "app_icon.ico"
+
 # 检测 Pillow 是否安装
 try:
     from PIL import Image, ImageTk
@@ -142,6 +144,10 @@ class StickerSelectionWindow(tk.Toplevel):
     """导出结果筛选界面（支持流式响应式拉伸布局）"""
     def __init__(self, parent, output_dir, csv_index_path):
         super().__init__(parent)
+        try:
+            self.iconbitmap(default=str(APP_ICON))
+        except tk.TclError:
+            pass
         self.parent = parent
         self.theme = parent.current_theme
         self.title("选择要保存的微信表情")
@@ -529,6 +535,10 @@ class MainApp(tk.Tk):
     """主程序框架"""
     def __init__(self):
         super().__init__()
+        try:
+            self.iconbitmap(default=str(APP_ICON))
+        except tk.TclError:
+            pass
         self.title("QQ / 微信表情包导出助手")
         self.geometry("1080x760")
         self.minsize(820, 600)
