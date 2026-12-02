@@ -8,6 +8,7 @@
 
   // DOM references
   const fileInput = byId("files");
+  const targetPlatform = byId("targetPlatform");
   const dropzone = byId("drop");
   const pickBtn = byId("pickBtn");
   const addMoreBtn = byId("addMoreBtn");
@@ -59,10 +60,10 @@
     return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
   }
 
-  function makeGifName(originalName) {
+  function makeOutputName(originalName, extension) {
     const clean = (originalName || "sticker").trim();
     const base = clean.replace(/\.[^.]+$/, "") || "sticker";
-    return `${base}.gif`;
+    return `${base}.${extension}`;
   }
 
   function flashButton(btn, doneLabel, ms = 1800) {
@@ -525,7 +526,7 @@
       let name = item.outputName;
       let suffix = 2;
       while (usedNames.has(name.toLowerCase())) {
-        name = item.outputName.replace(/\.gif$/i, "") + "_" + suffix++ + ".gif";
+        name = item.outputName.replace(/(\.[^.]+)$/, (_, ext) => "_" + suffix++ + ext);
       }
       usedNames.add(name.toLowerCase());
 
@@ -627,7 +628,7 @@
     }
   }
 
-  async function convertOneFile(file, targetMaxDim) {
+  async function convertOneFile(file, targetMaxDim, target) {
     if (file.size > MAX_FILE_BYTES) {
       throw new Error("文件超过 30 MB 上限");
     }
@@ -637,8 +638,8 @@
       throw new Error("不支持此格式（仅支持 PNG / JPEG / 静态 WebP / GIF）");
     }
 
-    if (fmt === "gif") {
-      // Preserve GIF verbatim without re-encoding
+    if (fmt === "gif" || (target === "qq" && (fmt === "png" || fmt === "jpeg"))) {
+      // Preserve compatible input bytes without re-encoding.
       let width = 0;
       let height = 0;
       try {
@@ -647,13 +648,14 @@
         height = decoded.height;
         decoded.cleanup();
       } catch (_) {
-        // Keep original GIF bytes even if browser metadata decode hiccups
+        // Preserve the original even if the browser cannot read its dimensions.
       }
       return {
         blob: file,
         width,
         height,
         preserved: true,
+        extension: fmt === "jpeg" ? "jpg" : fmt,
       };
     }
 
@@ -680,6 +682,7 @@
         width: outW,
         height: outH,
         preserved: false,
+        extension: "gif",
       };
     } finally {
       decoded.cleanup();
@@ -896,7 +899,7 @@
       badge.className = item.preserved
         ? "result-badge result-badge--preserved"
         : "result-badge result-badge--converted";
-      badge.textContent = item.preserved ? "GIF 原样保留" : "已转 GIF";
+      badge.textContent = item.preserved ? "原样保留" : "已转 GIF";
 
       stageBtn.append(img, badge);
 
@@ -976,11 +979,12 @@
     clearResultsState();
 
     busy = true;
-    fileInput.disabled = true;
+    fileInput.disabled = targetPlatform.disabled = true;
     dropzone.classList.add("is-busy");
     syncToolbarAndQueue();
 
     const batch = queue.slice();
+    const target = targetPlatform.value;
     resultsSection.hidden = false;
     progressTrack.hidden = false;
     progressTrack.classList.remove("is-sheen");
@@ -999,14 +1003,14 @@
       await new Promise((r) => setTimeout(r, 0));
 
       try {
-        const res = await convertOneFile(entry.file, maxDimension);
+        const res = await convertOneFile(entry.file, maxDimension, target);
         if (myToken !== batchToken) return;
         const url = URL.createObjectURL(res.blob);
         const item = {
           id: entry.id,
           ok: true,
           name: entry.file.name,
-          outputName: makeGifName(entry.file.name),
+          outputName: makeOutputName(entry.file.name, res.extension),
           blob: res.blob,
           url,
           width: res.width,
@@ -1037,7 +1041,7 @@
     if (myToken !== batchToken) return;
 
     busy = false;
-    fileInput.disabled = false;
+    fileInput.disabled = targetPlatform.disabled = false;
     dropzone.classList.remove("is-busy");
     progressFill.classList.remove("is-active");
     if (okCount > 0) {
@@ -1047,7 +1051,7 @@
 
     const parts = [`已完成 ${okCount} / ${batch.length} 张`];
     if (preservedCount > 0) {
-      parts.push(`其中 ${preservedCount} 张 GIF 原样保留`);
+      parts.push(`其中 ${preservedCount} 张 原样保留`);
     }
     const summaryText = parts.join(" · ");
     resultsSummary.textContent = summaryText;
@@ -1091,7 +1095,7 @@
       ? "result-badge result-badge--preserved"
       : "result-badge result-badge--converted";
     lightboxBadge.style.position = "static";
-    lightboxBadge.textContent = item.preserved ? "GIF 原样保留" : "已转 GIF";
+    lightboxBadge.textContent = item.preserved ? "原样保留" : "已转 GIF";
 
     lightboxCounter.textContent = `${lightboxIndex + 1} / ${valid.length}`;
     if (direction) {
@@ -1341,7 +1345,7 @@
       const zipBlob = await buildZipBlob(valid);
       const url = URL.createObjectURL(zipBlob);
       const stamp = new Date().toISOString().slice(0, 10);
-      triggerDownload(url, `表情包GIF_${stamp}_${valid.length}张.zip`);
+      triggerDownload(url, `表情包_${stamp}_${valid.length}张.zip`);
       setTimeout(() => URL.revokeObjectURL(url), 10000);
       flashButton(downloadZipBtn, "✓ 已打包下载");
     } finally {
@@ -1382,6 +1386,20 @@
     revokeQueueUrls();
     revokeResultUrls();
   });
+
+  function updateTargetGuide() {
+    const guides = {
+      wechat: "选择 QQ 导出的图片。静态图转为 GIF，已有 GIF 保留。下载后在微信表情面板进入「我的表情」，用添加入口选择 GIF。",
+      qq: "选择微信导出的图片。保留 PNG、JPEG 和 GIF，WebP 转 GIF。下载后在 QQ 表情面板进入收藏或自定义表情，用添加入口选择图片。",
+      gif: "选择本地图片生成 GIF。已有 GIF 原样保留。"
+    };
+    byId("targetGuide").textContent = guides[targetPlatform.value];
+  }
+  targetPlatform.addEventListener("change", () => {
+    updateTargetGuide();
+    if (!busy) clearResultsState();
+  });
+  updateTargetGuide();
 
   // Initial UI sync & interactive motion setup
   syncToolbarAndQueue();

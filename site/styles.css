@@ -2244,3 +2244,7 @@ kbd {
     transform: none !important;
   }
 }
+
+.conversion-target { margin-block: 0 1rem; }
+.conversion-target select { color: inherit; background: white; border: 1px solid currentColor; border-radius: .65rem; padding: .55rem; font: inherit; }
+.conversion-target p { margin: .5rem 0; }

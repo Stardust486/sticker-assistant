@@ -57,3 +57,5 @@
 - 新增 `site/` 单页转换工具，支持手机和电脑布局、批量选择、预览与下载。Windows 区域指向 GitHub Releases，安装包仍待发布。
 
 - Antigravity 已完成 Q 版网页重写。已验证 320×320 透明 GIF 可解码、ZIP 完整且重名文件均保留。生产站点和 Windows 安装包仍待发布。
+
+- 网页新增微信与 QQ 双向文件转换及目标端添加指引。其他平台的保存和导入规则记录于 docs/sticker-platforms.md。
