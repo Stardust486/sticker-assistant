@@ -175,9 +175,19 @@
       <div class="section-head">
         <div class="section-title-group">
           <span class="section-kicker">ONLINE STICKER CONVERTER</span>
-          <h2 id="converterHeading">在线图片转 GIF 工坊</h2>
+          <h2 id="converterHeading">微信 / QQ 表情转换</h2>
         </div>
         <span class="count-badge" id="countBadge">已选 0 / 30 张</span>
+      </div>
+
+      <div class="conversion-target">
+        <label for="targetPlatform">转换方向</label>
+        <select id="targetPlatform" aria-describedby="targetGuide">
+          <option value="wechat">QQ → 微信</option>
+          <option value="qq">微信 → QQ</option>
+          <option value="gif">普通图片 → GIF</option>
+        </select>
+        <p id="targetGuide" role="status"></p>
       </div>
 
       <!-- Hidden native file input -->
