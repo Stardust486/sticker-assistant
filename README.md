@@ -45,3 +45,7 @@ wechat-meme-export-gui
 
 核心实现来自 [Ant39140/wechat_meme_export](https://github.com/Ant39140/wechat_meme_export)，MIT 许可，版权声明见 [LICENSE](LICENSE)。新版密钥扫描改编自 [wechatauto-replica](https://github.com/fanyuantaier/wechatauto-replica)，Apache-2.0 许可，见 [第三方许可](licenses/wechatauto-replica-Apache-2.0.txt)。原始仓库和参考包保存在被忽略的 `reference/` 目录供对照。
 首次启动需 Windows Python 3.10+。启动脚本依次使用 `py -3`、`python`，并在 Codex 桌面环境下回退到随附的 Python；缺少依赖时会使用 pip 当前配置的包索引或镜像安装。
+
+## 网页版
+
+打开 `site/index.html` 即可在浏览器使用。网页支持批量把 PNG、JPEG 和静态 WebP 转为 GIF，已有 GIF 原样保留。转换在浏览器内完成。静态站点部署时使用 `site/` 作为发布目录。

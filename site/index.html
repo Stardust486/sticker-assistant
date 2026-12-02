@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9f0">
+  <title>QQ 微信表情包导出助手 · 在线图片转 GIF &amp; Windows 桌面版</title>
+  <meta name="description" content="纯浏览器本地批量把 PNG、JPEG、静态 WebP 转为微信可用 GIF 表情包，已有 GIF 原样保留；同时提供 Windows 桌面版 QQ 与微信表情包导出助手入口。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ffe07d'/%3E%3Cpath d='M16 26 L18 11 L29 19 C31 18.6 33 18.6 35 19 L46 11 L48 26 C52 31 53 38 49 45 C45 52 39 54 32 54 C25 54 19 52 15 45 C11 38 12 31 16 26Z' fill='%23fffdf9' stroke='%232c211d' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='35' r='3.5' fill='%232c211d'/%3E%3Ccircle cx='40' cy='35' r='3.5' fill='%232c211d'/%3E%3Cellipse cx='19' cy='40' rx='3.8' ry='2.2' fill='%23ff9b95'/%3E%3Cellipse cx='45' cy='40' rx='3.8' ry='2.2' fill='%23ff9b95'/%3E%3Cpath d='M28.5 40 Q32 43.5 35.5 40' fill='none' stroke='%232c211d' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Sticky Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="QQ 微信表情包导出助手首页">
+        <!-- Mini Mochi Cat Die-Cut Sticker Avatar -->
+        <svg class="brand-avatar" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M16 26 L18 11 L29 19 C31 18.6 33 18.6 35 19 L46 11 L48 26 C52 31 53 38 49 45 C45 52 39 54 32 54 C25 54 19 52 15 45 C11 38 12 31 16 26Z" fill="#ffffff" stroke="#ffffff" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M16 26 L18 11 L29 19 C31 18.6 33 18.6 35 19 L46 11 L48 26 C52 31 53 38 49 45 C45 52 39 54 32 54 C25 54 19 52 15 45 C11 38 12 31 16 26Z" fill="#fffdf9" stroke="#2c211d" stroke-width="3.2" stroke-linejoin="round"/>
+          <polygon points="19.5,23 20.5,15 26.5,20.5" fill="#ffb6aa"/>
+          <polygon points="44.5,23 43.5,15 37.5,20.5" fill="#ffb6aa"/>
+          <circle cx="24" cy="35" r="3.4" fill="#2c211d"/>
+          <circle cx="40" cy="35" r="3.4" fill="#2c211d"/>
+          <circle cx="22.8" cy="33.7" r="1.2" fill="#ffffff"/>
+          <circle cx="38.8" cy="33.7" r="1.2" fill="#ffffff"/>
+          <ellipse cx="18.5" cy="40.5" rx="4" ry="2.3" fill="#ff9f98" opacity="0.8"/>
+          <ellipse cx="45.5" cy="40.5" rx="4" ry="2.3" fill="#ff9f98" opacity="0.8"/>
+          <path d="M28.5 39.5 Q30.2 42 32 40 Q33.8 42 35.5 39.5" fill="none" stroke="#2c211d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title brand-title--full">QQ 微信表情包导出助手</span>
+          <span class="brand-title brand-title--short" aria-hidden="true">表情包助手</span>
+          <span class="brand-sub">贴纸工坊 · 在线转 GIF &amp; 桌面导出</span>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a class="nav-pill" href="#converter">在线转 GIF</a>
+        <a class="nav-pill nav-pill--accent" href="#windows">Windows 版</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="top">
+    <!-- Hero Banner with Original Q-Version Sticker Squad -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          纯浏览器本地转换 · 图片不上传
+        </div>
+        <h1 id="heroHeading">
+          把图片一键变成<br>
+          <span class="hero-mark">GIF 表情包</span>
+        </h1>
+        <p class="hero-desc">
+          批量将 PNG、JPEG、静态 WebP 转为微信可用的 GIF，已有 GIF 自动原样保留动画与原始字节。手机、平板和电脑打开即用；下方也提供 Windows 桌面导出助手入口。
+        </p>
+        <div class="sticker-chips" aria-label="特性概览">
+          <span class="chip"><i class="chip-icon" aria-hidden="true">🐾</i>每批最多 30 张</span>
+          <span class="chip"><i class="chip-icon" aria-hidden="true">✨</i>透明通道保留</span>
+          <span class="chip"><i class="chip-icon" aria-hidden="true">🎞️</i>GIF 原样直通</span>
+        </div>
+      </div>
+
+      <!-- Original Chibi Sticker Collage (Mochi Cat + Pudding Shiba) -->
+      <div class="hero-stage" id="heroStage" title="点一点贴纸小队试试看">
+        <span class="sticker-tag sticker-tag--tl" aria-hidden="true">✦ 原创贴纸小队</span>
+        <span class="sticker-tag sticker-tag--br" aria-hidden="true">GIF 动图直通</span>
+        <svg class="hero-collage-svg" viewBox="0 0 420 245" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Soft decorative sparkles & confetti dots -->
+          <circle class="confetti-dot" cx="52" cy="198" r="7" fill="#ffd966"/>
+          <circle class="confetti-dot confetti-dot--b" cx="378" cy="56" r="8" fill="#ffb8ad"/>
+          <circle class="confetti-dot confetti-dot--c" cx="212" cy="36" r="5" fill="#7bd7bd"/>
+          <path class="twinkle-star" d="M350 30 L354 40 L364 44 L354 48 L350 58 L346 48 L336 44 L346 40 Z" fill="#ffd966" stroke="#2c211d" stroke-width="2.2" stroke-linejoin="round"/>
+          <path class="twinkle-star twinkle-star--delay" d="M70 64 L73 71 L80 74 L73 77 L70 84 L67 77 L60 74 L67 71 Z" fill="#8ee0c6" stroke="#2c211d" stroke-width="2" stroke-linejoin="round"/>
+
+          <!-- Floating mini speech sticker: 贴贴! -->
+          <g transform="translate(174 16) rotate(-5)">
+            <g class="float-bubble">
+              <rect x="0" y="0" width="72" height="32" rx="16" fill="#ffffff" stroke="#ffffff" stroke-width="9"/>
+              <rect x="0" y="0" width="72" height="32" rx="16" fill="#fffdf8" stroke="#2c211d" stroke-width="2.5"/>
+              <text x="36" y="21" text-anchor="middle" fill="#2c211d" font-size="13" font-weight="900" font-family="system-ui, sans-serif">贴贴 +1</text>
+            </g>
+          </g>
+
+          <!-- MASCOT 1: 糯米团猫 (Mochi Cat) holding a GIF card -->
+          <g transform="translate(36 44) rotate(-3)">
+            <g class="mascot-interactive mascot-cat" data-mascot-name="糯米猫" data-mascot-lines="喵~ 拖图变 GIF!,透明背景也能留!,贴贴 +1 ✨">
+            <!-- White vinyl die-cut silhouette outline -->
+            <g stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M40 50 L44 16 L70 36 C78 34 90 34 98 36 L124 16 L128 50 C142 62 146 82 140 104 C135 125 142 148 130 162 C116 176 52 176 38 162 C26 148 33 125 28 104 C22 82 26 62 40 50Z"/>
+              <rect x="96" y="100" width="66" height="48" rx="12" transform="rotate(8 129 124)"/>
+            </g>
+            <!-- Mint beret on head -->
+            <path d="M50 37 C54 14 114 14 118 37 Z" fill="#52c4a6" stroke="#2c211d" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M84 18 C84 11 90 9 94 11" stroke="#2c211d" stroke-width="3" stroke-linecap="round"/>
+            <!-- Cat body + head -->
+            <path d="M40 50 L44 16 L70 36 C78 34 90 34 98 36 L124 16 L128 50 C142 62 146 82 140 104 C135 125 142 148 130 162 C116 176 52 176 38 162 C26 148 33 125 28 104 C22 82 26 62 40 50Z" fill="#fffdf9" stroke="#2c211d" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Soft inner ears -->
+            <polygon points="48,43 50,25 65,37" fill="#ffb8ad"/>
+            <polygon points="120,43 118,25 103,37" fill="#ffb8ad"/>
+            <!-- Soft neck scarf -->
+            <path d="M46 116 Q84 128 122 116 L118 128 Q84 139 50 128 Z" fill="#ff7d73" stroke="#2c211d" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Glossy chibi eyes -->
+            <circle cx="63" cy="78" r="8.2" fill="#2c211d"/>
+            <circle cx="105" cy="78" r="8.2" fill="#2c211d"/>
+            <circle cx="60.3" cy="75" r="3" fill="#ffffff"/>
+            <circle cx="102.3" cy="75" r="3" fill="#ffffff"/>
+            <circle cx="66.2" cy="81.2" r="1.4" fill="#ffffff"/>
+            <circle cx="108.2" cy="81.2" r="1.4" fill="#ffffff"/>
+            <!-- Rosy blush -->
+            <ellipse cx="47" cy="91" rx="9" ry="5.2" fill="#ff9e98" opacity="0.72"/>
+            <ellipse cx="121" cy="91" rx="9" ry="5.2" fill="#ff9e98" opacity="0.72"/>
+            <!-- Cute :3 cat mouth -->
+            <path d="M75 88 Q79.5 94 84 89 Q88.5 94 93 88" fill="none" stroke="#2c211d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Left stubby paw -->
+            <ellipse cx="52" cy="144" rx="13" ry="10" fill="#fffdf9" stroke="#2c211d" stroke-width="2.8"/>
+            <!-- GIF sticker card held by Mochi Cat -->
+            <g transform="translate(96 100) rotate(8)">
+              <g class="cat-gif-card">
+                <rect x="0" y="0" width="66" height="48" rx="12" fill="#ffd966" stroke="#2c211d" stroke-width="3"/>
+                <rect x="6" y="6" width="54" height="36" rx="8" fill="#fffdf9" stroke="#2c211d" stroke-width="2"/>
+                <text x="33" y="30" text-anchor="middle" fill="#148f72" font-size="18" font-weight="900" font-family="system-ui, sans-serif">GIF</text>
+              </g>
+            </g>
+            <!-- Right paw gripping card -->
+            <ellipse cx="100" cy="135" rx="11" ry="9" fill="#fffdf9" stroke="#2c211d" stroke-width="2.8"/>
+            </g>
+          </g>
+
+          <!-- MASCOT 2: 布丁柴 (Pudding Shiba) winking cheerfully -->
+          <g transform="translate(226 56) rotate(4)">
+            <g class="mascot-interactive mascot-shiba" data-mascot-name="布丁柴" data-mascot-lines="GIF 原样直通!,汪! 本地零上传,一次最多 30 张~">
+            <!-- White vinyl die-cut border -->
+            <g stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M36 46 L42 14 L68 32 C76 30 88 30 96 32 L122 14 L128 46 C142 58 145 80 138 101 C134 121 138 140 125 153 C112 165 52 165 39 153 C26 140 30 121 26 101 C19 80 22 58 36 46Z"/>
+            </g>
+            <!-- Caramel body -->
+            <path d="M36 46 L42 14 L68 32 C76 30 88 30 96 32 L122 14 L128 46 C142 58 145 80 138 101 C134 121 138 140 125 153 C112 165 52 165 39 153 C26 140 30 121 26 101 C19 80 22 58 36 46Z" fill="#f7b96b" stroke="#2c211d" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Cream shiba muzzle & tummy patch -->
+            <path d="M35 84 C36 72 52 68 62 76 C68 67 96 67 102 76 C112 68 128 72 129 84 C132 103 116 116 82 116 C48 116 32 103 35 84Z" fill="#fff7e8"/>
+            <ellipse cx="82" cy="140" rx="34" ry="20" fill="#fff7e8"/>
+            <!-- Shiba inner ears -->
+            <polygon points="44,41 47,23 62,34" fill="#ffe1ba"/>
+            <polygon points="120,41 117,23 102,34" fill="#ffe1ba"/>
+            <!-- Cream eyebrows -->
+            <ellipse cx="62" cy="56" rx="7" ry="4.2" fill="#fff7e8" transform="rotate(-12 62 56)"/>
+            <ellipse cx="102" cy="56" rx="7" ry="4.2" fill="#fff7e8" transform="rotate(12 102 56)"/>
+            <!-- Left glossy eye, right cute wink -->
+            <circle cx="62" cy="75" r="7.4" fill="#2c211d"/>
+            <circle cx="59.8" cy="72.4" r="2.6" fill="#ffffff"/>
+            <path d="M95 75 Q103 68 111 75" fill="none" stroke="#2c211d" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- Nose + happy smile -->
+            <ellipse cx="82" cy="83" rx="4.5" ry="3.2" fill="#2c211d"/>
+            <path d="M74 91 Q82 99 90 91" fill="none" stroke="#2c211d" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Cheek blush -->
+            <ellipse cx="47" cy="88" rx="8.5" ry="4.8" fill="#ff958a" opacity="0.65"/>
+            <ellipse cx="117" cy="88" rx="8.5" ry="4.8" fill="#ff958a" opacity="0.65"/>
+            <!-- Mint bandana -->
+            <path d="M47 113 Q82 126 117 113 L82 134 Z" fill="#179c7c" stroke="#2c211d" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Raised happy paws -->
+            <ellipse cx="48" cy="134" rx="12" ry="9" fill="#f7b96b" stroke="#2c211d" stroke-width="2.8" transform="rotate(-18 48 134)"/>
+            <ellipse cx="116" cy="134" rx="12" ry="9" fill="#f7b96b" stroke="#2c211d" stroke-width="2.8" transform="rotate(18 116 134)"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Section 1: Online Image to GIF Workbench -->
+    <section class="card" id="converter" aria-labelledby="converterHeading">
+      <div class="card-tape" aria-hidden="true"></div>
+
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-kicker">ONLINE STICKER CONVERTER</span>
+          <h2 id="converterHeading">在线图片转 GIF 工坊</h2>
+        </div>
+        <span class="count-badge" id="countBadge">已选 0 / 30 张</span>
+      </div>
+
+      <!-- Hidden native file input -->
+      <input
+        id="files"
+        class="sr-only"
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif,.png,.jpg,.jpeg,.webp,.gif"
+        multiple
+      >
+
+      <!-- Interactive Drop & Tap Zone with Reactive Yuzu Chick Mascot -->
+      <div
+        class="dropzone"
+        id="drop"
+        role="button"
+        tabindex="0"
+        aria-describedby="status"
+      >
+        <svg class="drop-mascot" viewBox="0 0 116 108" fill="none" aria-hidden="true">
+          <g class="chick-body-group">
+          <!-- White die-cut sticker border -->
+          <g stroke="#ffffff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M58 26 C84 26 98 46 96 70 C94 90 79 98 58 98 C37 98 22 90 20 70 C18 46 32 26 58 26Z"/>
+            <path d="M58 25 C55 15 44 10 38 14 C41 21 50 25 58 25Z"/>
+            <path d="M58 25 C62 14 72 9 79 13 C76 21 67 25 58 25Z"/>
+          </g>
+          <!-- Sprout leaves on head -->
+          <g class="chick-sprout">
+            <path d="M58 26 C55 15 44 10 38 14 C41 21 50 25 58 26Z" fill="#54c496" stroke="#2c211d" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M58 26 C62 14 72 9 79 13 C76 21 67 25 58 26Z" fill="#78d9af" stroke="#2c211d" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+          <!-- Plump sunny chick body -->
+          <path d="M58 26 C84 26 98 46 96 70 C94 90 79 98 58 98 C37 98 22 90 20 70 C18 46 32 26 58 26Z" fill="#ffd966" stroke="#2c211d" stroke-width="3"/>
+          <!-- Belly highlight -->
+          <ellipse cx="58" cy="79" rx="22" ry="13" fill="#fff5cc"/>
+          <!-- Little wings -->
+          <g class="chick-wing-l">
+            <ellipse cx="21" cy="68" rx="8" ry="11" fill="#ffc94d" stroke="#2c211d" stroke-width="2.6" transform="rotate(14 21 68)"/>
+          </g>
+          <g class="chick-wing-r">
+            <ellipse cx="95" cy="68" rx="8" ry="11" fill="#ffc94d" stroke="#2c211d" stroke-width="2.6" transform="rotate(-14 95 68)"/>
+          </g>
+          <!-- Rosy blush -->
+          <ellipse cx="35" cy="66" rx="6.5" ry="3.8" fill="#ff9185" opacity="0.72"/>
+          <ellipse cx="81" cy="66" rx="6.5" ry="3.8" fill="#ff9185" opacity="0.72"/>
+
+          <!-- Expression 1: Idle -->
+          <g class="face-idle">
+            <circle cx="44" cy="57" r="5" fill="#2c211d"/>
+            <circle cx="72" cy="57" r="5" fill="#2c211d"/>
+            <circle cx="42.4" cy="55.3" r="1.8" fill="#ffffff"/>
+            <circle cx="70.4" cy="55.3" r="1.8" fill="#ffffff"/>
+            <path d="M52 63 L58 69 L64 63 Q58 60 52 63Z" fill="#ff844b" stroke="#2c211d" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Expression 2: Drag-over Excited -->
+          <g class="face-excited">
+            <path d="M44 50 L46 55 L51 57 L46 59 L44 64 L42 59 L37 57 L42 55 Z" fill="#2c211d"/>
+            <path d="M72 50 L74 55 L79 57 L74 59 L72 64 L70 59 L65 57 L70 55 Z" fill="#2c211d"/>
+            <ellipse cx="58" cy="67" rx="6.5" ry="5.5" fill="#ff7355" stroke="#2c211d" stroke-width="2.2"/>
+          </g>
+
+          <!-- Expression 3: Done Happy ^ ^ -->
+          <g class="face-done">
+            <path d="M38 58 Q44 50 50 58" fill="none" stroke="#2c211d" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M66 58 Q72 50 78 58" fill="none" stroke="#2c211d" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M52 63 Q58 72 64 63 Z" fill="#ff844b" stroke="#2c211d" stroke-width="2.2" stroke-linejoin="round"/>
+          </g>
+          </g>
+        </svg>
+
+        <p class="drop-title" id="dropTitle">点这里选图片，或直接拖进表情框</p>
+        <p class="drop-hint">
+          支持 PNG、JPEG、静态 WebP 转 GIF；已有 GIF 按原始字节原样保留（单张最大 30 MB）
+        </p>
+        <div class="drop-actions">
+          <button type="button" class="btn btn-butter" id="pickBtn">选择图片</button>
+          <span class="drop-kbd-hint">支持拖拽或 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴</span>
+        </div>
+      </div>
+
+      <!-- Queued Thumbnail Strip -->
+      <div class="queue-wrap" id="queueWrap" hidden>
+        <div class="queue-head">
+          <span id="queueCount">待转换队列（0 张）</span>
+          <button type="button" class="queue-add-link" id="addMoreBtn">+ 继续添加图片</button>
+        </div>
+        <div class="queue-list" id="queueList" aria-label="已选图片预览"></div>
+      </div>
+
+      <!-- Output Size Preset + Primary Controls -->
+      <div class="toolbar">
+        <div class="size-picker" role="group" aria-label="输出边长尺寸">
+          <span class="size-label">最大边长</span>
+          <button type="button" class="size-opt" data-size="320" aria-pressed="true">320px 推荐</button>
+          <button type="button" class="size-opt" data-size="240" aria-pressed="false">240px 小体积</button>
+          <button type="button" class="size-opt" data-size="0" aria-pressed="false">原尺寸</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-primary" id="run" disabled>转换为 GIF</button>
+          <button type="button" class="btn btn-secondary" id="clear" disabled>清空</button>
+        </div>
+      </div>
+
+      <!-- Live Status & Progress Track -->
+      <div class="status-row">
+        <p class="status-text" id="status" role="status" aria-live="polite">
+          文件仅在当前浏览器本地处理，不上传服务器。建议每批最多 30 张。
+        </p>
+      </div>
+      <div class="progress-track" id="progressTrack" hidden aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Conversion Results Sticker Gallery -->
+      <div class="results-section" id="resultsSection" hidden>
+        <div class="results-bar">
+          <p class="results-summary" id="resultsSummary"></p>
+          <button type="button" class="btn btn-butter btn-sm" id="downloadZipBtn" hidden>
+            打包下载全部 (.zip)
+          </button>
+        </div>
+        <ul class="results-grid" id="results" aria-label="转换结果列表"></ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Windows Desktop Edition Entry (Honest Actual Release Status) -->
+    <section class="card card--windows reveal-card" id="windows" aria-labelledby="windowsHeading">
+      <div class="card-tape card-tape--lavender" aria-hidden="true"></div>
+
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="section-kicker" style="color: var(--lavender);">WINDOWS DESKTOP EDITION</span>
+          <h2 id="windowsHeading">Windows 桌面版导出助手</h2>
+        </div>
+      </div>
+
+      <div class="windows-grid">
+        <div>
+          <div class="status-banner" role="note">
+            <span class="status-pill">安装包待发布</span>
+            <span>GitHub Releases 尚未上传公开 .exe 安装包</span>
+          </div>
+
+          <p class="windows-copy">
+            用于直接导出本机 <strong>Windows 微信 4.x</strong>「我添加的表情」与 <strong>PC QQNT</strong> 收藏表情。全部数据与解密密钥仅留在本机内存处理，不上传、不落盘；在公开安装包发布前，可通过源码本地运行或构建，上方网页转 GIF 工具也可在 Windows、macOS、Linux、Android 和 iOS 直接使用。
+          </p>
+
+          <div class="feature-grid">
+            <div class="feature-item">
+              <strong>微信 4.x 自定义表情</strong>
+              <span>自动定位数据目录与当前登录账号，无法确认时不替你盲选</span>
+            </div>
+            <div class="feature-item">
+              <strong>PC QQNT 收藏导出</strong>
+              <span>按文件头识别真实格式，GIF 动图按原始字节完整保留</span>
+            </div>
+            <div class="feature-item">
+              <strong>一键准备微信表情</strong>
+              <span>保留原图不变，批量生成去重 GIF 副本供微信表情管理导入</span>
+            </div>
+            <div class="feature-item">
+              <strong>历史记录与本地筛选</strong>
+              <span>集中查看过往微信 / QQ 导出目录，支持增量补充与筛选</span>
+            </div>
+          </div>
+
+          <div class="windows-actions">
+            <a
+              class="btn btn-lavender"
+              href="https://github.com/Stardust486/sticker-assistant/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              查看 GitHub 发布页 ↗
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/Stardust486/sticker-assistant"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              项目源码与本地构建 ↗
+            </a>
+          </div>
+
+          <p class="windows-footnote">
+            当前仓库版本：v0.1.0（源码支持 Windows + Python 3.10+ 运行或使用 <code>build_exe.bat</code> 本地打包；公开安装版待上传至 Releases）。
+          </p>
+        </div>
+
+        <!-- Original Taro Bunny + Sticker Folder Illustration -->
+        <div class="windows-mascot-card" id="windowsMascotCard" title="点一点芋泥兔试试看">
+          <svg class="windows-mascot-svg" viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Soft sparkle accents -->
+            <circle class="confetti-dot" cx="34" cy="40" r="6" fill="#ffd966"/>
+            <circle class="confetti-dot confetti-dot--b" cx="206" cy="46" r="5" fill="#8ce0c5"/>
+            <path class="twinkle-star" d="M196 18 L199 25 L206 28 L199 31 L196 38 L193 31 L186 28 L193 25 Z" fill="#b7a8ff" stroke="#2c211d" stroke-width="2" stroke-linejoin="round"/>
+
+            <!-- White vinyl sticker backing -->
+            <g stroke="#ffffff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">
+              <!-- Bunny ears & head -->
+              <ellipse cx="94" cy="42" rx="14" ry="30" transform="rotate(-10 94 42)"/>
+              <ellipse cx="144" cy="48" rx="14" ry="28" transform="rotate(26 144 48)"/>
+              <circle cx="118" cy="86" r="42"/>
+              <!-- Desktop Folder -->
+              <path d="M40 104 L96 104 L108 116 L200 116 C206 116 210 120 210 126 L210 166 C210 172 206 176 200 176 L40 176 C34 176 30 172 30 166 L30 114 C30 108 34 104 40 104Z"/>
+            </g>
+
+            <g class="bunny-group mascot-interactive" data-mascot-name="芋泥兔" data-mascot-lines="本地导出零上传!,安装包准备中~,QQ 微信都能导!">
+            <!-- Taro Bunny Ears -->
+            <ellipse cx="94" cy="42" rx="14" ry="30" transform="rotate(-10 94 42)" fill="#f5f1ff" stroke="#2c211d" stroke-width="3"/>
+            <ellipse cx="94" cy="44" rx="7" ry="19" transform="rotate(-10 94 44)" fill="#d6caff"/>
+            <g class="bunny-flop-ear">
+              <ellipse cx="144" cy="48" rx="14" ry="28" transform="rotate(26 144 48)" fill="#f5f1ff" stroke="#2c211d" stroke-width="3"/>
+              <ellipse cx="144" cy="49" rx="7" ry="17" transform="rotate(26 144 49)" fill="#d6caff"/>
+            </g>
+
+            <!-- Taro Bunny Head -->
+            <circle cx="118" cy="86" r="42" fill="#fbf9ff" stroke="#2c211d" stroke-width="3.2"/>
+
+            <!-- Cozy round glasses -->
+            <circle cx="101" cy="83" r="12" fill="#ffffff" fill-opacity="0.55" stroke="#715ce0" stroke-width="2.8"/>
+            <circle cx="135" cy="83" r="12" fill="#ffffff" fill-opacity="0.55" stroke="#715ce0" stroke-width="2.8"/>
+            <line x1="113" y1="83" x2="123" y2="83" stroke="#715ce0" stroke-width="2.8"/>
+
+            <!-- Glossy bunny eyes -->
+            <circle cx="101" cy="83" r="4.8" fill="#2c211d"/>
+            <circle cx="135" cy="83" r="4.8" fill="#2c211d"/>
+            <circle cx="99.3" cy="81.2" r="1.7" fill="#ffffff"/>
+            <circle cx="133.3" cy="81.2" r="1.7" fill="#ffffff"/>
+
+            <!-- Blush + tiny nose/mouth -->
+            <ellipse cx="86" cy="95" rx="6.5" ry="3.8" fill="#ff9ea8" opacity="0.72"/>
+            <ellipse cx="150" cy="95" rx="6.5" ry="3.8" fill="#ff9ea8" opacity="0.72"/>
+            <path d="M115 91 L118 94 L121 91" fill="none" stroke="#2c211d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M113 96 Q118 100 123 96" fill="none" stroke="#2c211d" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- Mini floating emoji peeking out of folder -->
+            <g class="folder-sticker-a">
+              <circle cx="66" cy="108" r="14" fill="#ffd966" stroke="#2c211d" stroke-width="2.5"/>
+              <circle cx="61" cy="106" r="2" fill="#2c211d"/>
+              <circle cx="71" cy="106" r="2" fill="#2c211d"/>
+              <path d="M62 112 Q66 116 70 112" stroke="#2c211d" stroke-width="2" stroke-linecap="round"/>
+            </g>
+
+            <g class="folder-sticker-b">
+              <rect x="158" y="96" width="32" height="24" rx="7" fill="#7be0c1" stroke="#2c211d" stroke-width="2.5" transform="rotate(8 174 108)"/>
+              <text x="174" y="112" text-anchor="middle" fill="#2c211d" font-size="10" font-weight="900" font-family="system-ui, sans-serif" transform="rotate(8 174 108)">GIF</text>
+            </g>
+
+            <!-- Desktop Sticker Folder Front -->
+            <path d="M40 104 L96 104 L108 116 L200 116 C206 116 210 120 210 126 L210 166 C210 172 206 176 200 176 L40 176 C34 176 30 172 30 166 L30 114 C30 108 34 104 40 104Z" fill="#9c89f5" stroke="#2c211d" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="44" y="128" width="152" height="36" rx="10" fill="#f3efff" stroke="#2c211d" stroke-width="2.2"/>
+            <!-- Mini Windows 4-pane badge + label -->
+            <rect x="56" y="138" width="7" height="7" rx="1.5" fill="#715ce0"/>
+            <rect x="65" y="138" width="7" height="7" rx="1.5" fill="#148f72"/>
+            <rect x="56" y="147" width="7" height="7" rx="1.5" fill="#ee5d52"/>
+            <rect x="65" y="147" width="7" height="7" rx="1.5" fill="#f4b63d"/>
+            <text x="84" y="151" fill="#2c211d" font-size="13" font-weight="900" font-family="system-ui, sans-serif">QQ · 微信导出箱</text>
+
+            <!-- Bunny paws resting on top of folder -->
+            <ellipse cx="94" cy="116" rx="12" ry="8" fill="#fbf9ff" stroke="#2c211d" stroke-width="2.8"/>
+            <ellipse cx="142" cy="116" rx="12" ry="8" fill="#fbf9ff" stroke="#2c211d" stroke-width="2.8"/>
+          </svg>
+          <p class="windows-mascot-caption">芋泥兔值班中 · 点我拍一拍</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 3-Step WeChat Import Mini Guide -->
+    <section class="reveal-card" aria-labelledby="guideHeading">
+      <div class="section-head" style="margin-bottom: 12px;">
+        <div class="section-title-group">
+          <span class="section-kicker">QUICK GUIDE</span>
+          <h2 id="guideHeading">转好的 GIF 怎么导入微信？</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-step">
+          <div class="step-num">1</div>
+          <h3>保存到设备</h3>
+          <p>电脑可直接单张下载或「打包下载全部 (.zip)」；手机可点「下载 GIF」，也可点开预览长按图片存进相册。</p>
+        </article>
+        <article class="guide-step">
+          <div class="step-num">2</div>
+          <h3>打开微信自定义表情</h3>
+          <p>在微信聊天界面点表情图标 → 切换到爱心「我添加的表情」→ 点最前面的「+」或右上角「整理」添加。</p>
+        </article>
+        <article class="guide-step">
+          <div class="step-num">3</div>
+          <h3>选中 GIF 导入即用</h3>
+          <p>选中刚生成的 GIF 即可作为自定义表情发送。已有 GIF 动图会保留原动画；普通图片直接发聊天仍会是图片消息。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>所有图片转换均在当前浏览器本地完成，不会上传任何文件。</div>
+      <div class="footer-links">
+        <a href="https://github.com/Stardust486/sticker-assistant" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a>
+        <a href="https://github.com/Stardust486/sticker-assistant/releases" target="_blank" rel="noopener noreferrer">Windows 发布页</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Zero-Latency Lightbox Preview Dialog -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxName" hidden>
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div class="lightbox-counter">
+          <span id="lightboxBadge"></span>
+          <span id="lightboxCounter">1 / 1</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="lightboxClose" aria-label="关闭预览">
+          关闭 ✕
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <img id="lightboxImg" src="" alt="">
+      </div>
+
+      <div class="lightbox-meta">
+        <div class="lightbox-name" id="lightboxName"></div>
+        <div class="lightbox-sub" id="lightboxSub"></div>
+        <p class="lightbox-tip">提示：在手机浏览器中，也可以直接长按上方预览图保存到相册。</p>
+      </div>
+
+      <div class="lightbox-foot">
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxPrev" aria-label="上一张">← 上一张</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="lightboxNext" aria-label="下一张">下一张 →</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="lightboxDownload">下载这张 GIF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="convert.js" defer></script>
+</body>
+</html>

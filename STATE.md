@@ -53,3 +53,7 @@
 - Windows 开箱即用安装包采用系统自带 IExpress：安装到当前用户 LocalAppData，注册卸载入口、创建开始菜单快捷方式并询问是否创建桌面快捷方式；卸载保留已导出图片。构建脚本先生成 EXE 再封装安装器，无额外安装器依赖。当前安装版已生成，IExpress CAB 容器完整性检查通过；未执行安装/卸载，以免改动用户程序目录。
 - 主程序、筛选窗口、PyInstaller EXE、IExpress 安装包及安装快捷方式统一使用笑脸贴纸与导出箭头图标；PNG/ICO 成品在包资源目录。
 - 已新增 HANDOFF.md 记录使用说明与构建/验证/上传关键步骤。当前分支 codex/qqnt-export 未配置 Git remote；可先创建本地提交，上传需要远程仓库地址。
+
+- 新增 `site/` 单页转换工具，支持手机和电脑布局、批量选择、预览与下载。Windows 区域指向 GitHub Releases，安装包仍待发布。
+
+- Antigravity 已完成 Q 版网页重写。已验证 320×320 透明 GIF 可解码、ZIP 完整且重名文件均保留。生产站点和 Windows 安装包仍待发布。
